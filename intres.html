@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        div{
+            background-color: aqua;
+            padding: 10px;
+            border: 2px solid red;
+        }
+    </style>
+    <center>
+        <h2>Interest Calculator</h2>
+        <form action="" onsubmit=" return calculate()">
+            <table>
+                <tr>
+                    <td>
+                        <label for="">Amount</label>
+                    </td>
+                    <td>
+                        <input type="number" name="" id="amount">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="">Time (Months)</label>
+                    </td>
+                    <td>
+                        <input type="number" name="" id="time">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="">Rate %</label>
+                    </td>
+                    <td>
+                        <input type="number" name="" id="rate">
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <input type="submit" value="calculate">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <div id="show">
+
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </center>
+    <script>
+        function calculate()
+        {
+            var p=document.getElementById("amount").value;
+            var t=document.getElementById("time").value;
+            var r=document.getElementById("rate").value;
+            var si=(p*t*r)/100
+            var result= "Amount="+p
+            result=result+"<br>Rate %"+r
+            result=result+"<br>Time="+t
+            result=result+"<hr>SI="+si
+            var total= parseFloat (p) + parseFloat (si)
+            result=result+"<br>Total Amount="+total
+            document.getElementById("show").innerHTML=result;
+            return false;
+        }
+    </script>
+</body>
+</html>
